@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ── */
+:root {
+  --s0: #000000;
+  --s1: #080808;
+  --s2: #0E0E0E;
+  --s3: #141414;
+  --s4: #1A1A1A;
+  --s5: #222222;
+  --s6: #2A2A2A;
+  --t1: #FFFFFF;
+  --t2: #AAAAAA;
+  --t3: #666666;
+  --t4: #3A3A3A;
+  --org:   #FF5A00;
+  --org-h: #FF7830;
+  --org-glow:  rgba(255, 90, 0, 0.12);
+  --org-faint: rgba(255, 90, 0, 0.06);
+  --org-mid:   rgba(255, 90, 0, 0.25);
+  --manif-muted: rgba(255,255,255,0.14);
+}
+
+/* ── Base ── */
+*, *::before, *::after {
+  border-color: var(--s4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Cursor: none on everything — CustomCursor handles it */
+html, body, * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+  }
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(255, 90, 0, 0.28);
+  color: #fff;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 2px; }
+::-webkit-scrollbar-track { background: #080808; }
+::-webkit-scrollbar-thumb { background: #FF5A00; }
+
+/* ── Focus ── */
+:focus-visible {
+  outline:        1px solid #FF5A00;
+  outline-offset: 2px;
+}
+
+/* CustomCursor elements must keep cursor:none */
+#cur-outer, #cur-dot { cursor: none !important; }
+
+/* ── Keyframes ── */
+
+/* Ticker */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Ambient rings — CSS only, never in Framer Motion */
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.04); }
+}
+
+/* Scroll hint */
+@keyframes scroll-drop {
+  0%, 100% { height: 32px; opacity: 0.35; }
+  50%       { height: 54px; opacity: 1; }
+}
+
+/* Engine diagram track pulses */
+@keyframes track-pulse-slow {
+  0%   { top: -30%; opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { top: 130%; opacity: 0; }
+}
+
+@keyframes track-pulse-fast {
+  0%   { top: -30%; opacity: 0; }
+  15%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { top: 130%; opacity: 0; }
+}
+
+/* ── Component layer ── */
+@layer components {
+  .font-display {
+    font-family: var(--font-display), 'Impact', sans-serif;
+    font-weight: 400;
+  }
+  .font-mono {
+    font-family: var(--font-mono), 'Courier New', monospace;
+    font-weight: 400;
+  }
+  .font-sans {
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  /* Underline draw */
+  .underline-draw { position: relative; }
+  .underline-draw::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 1px;
+    width: 0;
+    background: #FF5A00;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .underline-draw:hover::after { width: 100%; }
+
+  /* Orange glow line utility */
+  .glow-orange {
+    box-shadow: 0 0 8px rgba(255, 90, 0, 0.5), 0 0 20px rgba(255, 90, 0, 0.2);
+  }
+}
